@@ -2,9 +2,9 @@
 
 协作开发、Agent 提交与合并规则见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-本机共享 TTS 现按 `D:\AppData\MimoTTS\provider.json` 选择 OpenAI，使用 `gpt-realtime-2.1-mini`。WebLilt、SpeechKit 和本包公共 `synthesize` 入口读取同一选择；新音频使用独立缓存，旧录音继续可播放。
+本机共享 TTS 现按 `D:\AppData\MimoTTS\provider.json` 选择 MiMo。WebLilt、SpeechKit 和本包公共 `synthesize` 入口读取同一选择；新音频使用独立缓存，旧录音继续可播放。
 
-`mimo-tts synthesize --provider openai --text 'Hello' --out D:\Artifacts\hello-openai.wav` 使用新接口；`--provider mimo` 或 Python 的 `mimo_tts.client.synthesize` 显式保留原接口。`TTS_PROVIDER=mimo` 可对当前进程选择原供应商。OpenAI 密钥按进程环境及 `OPENAI_ENV_FILE` 指向的外部文件读取，不复制进应用配置；本机文件为 `D:\AppData\OpenAI\.env.local`。
+`mimo-tts synthesize --provider openai --text 'Hello' --out D:\Artifacts\hello-openai.wav` 可显式选择 OpenAI `gpt-realtime-2.1-mini`。`--provider mimo`、`TTS_PROVIDER=mimo` 和 Python 的 `mimo_tts.client.synthesize` 可显式选择 MiMo。OpenAI 密钥读取进程环境或 `OPENAI_ENV_FILE` 指向的外部文件，本机文件为 `D:\AppData\OpenAI\.env.local`。
 
 多账号服务调用 MiMo 时，可向 `mimo_tts.client.synthesize` 传入该次调用的 `api_key`，并设置 `cache=False`，关闭共享音频缓存。
 
