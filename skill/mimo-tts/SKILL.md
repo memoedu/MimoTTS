@@ -1,11 +1,11 @@
 ---
 name: mimo-tts
-description: Generate speech with the shared local TTS CLI and its configured OpenAI default, with explicit retained MiMo preset, design and authorized cloning routes; compare same-text recordings.
+description: Generate speech with the shared local MiMo TTS default, with preset, design and authorized cloning routes; compare same-text recordings.
 ---
 
 # MiMo speech
 
-The shared implementation is `D:\Projects\MimoTTS`. Run `D:\AppData\MimoTTS\bin\mimo-tts.cmd`; new terminals also expose `mimo-tts` on PATH. Current default is OpenAI `gpt-realtime-2.1-mini`, selected in `D:\AppData\MimoTTS\provider.json`, with marin/cedar voices and the shared external `OPENAI_ENV_FILE`. If the user explicitly requests MiMo, use `--provider mimo`; that retained route reads the original `MIMO_API_KEY` environment setting. Never display credentials or place them in command arguments. Cloning remains explicitly MiMo-only; do not silently cross providers after failure.
+The shared implementation is `D:\Projects\MimoTTS`. Run `D:\AppData\MimoTTS\bin\mimo-tts.cmd`; new terminals also expose `mimo-tts` on PATH. The configured default in `D:\AppData\MimoTTS\provider.json` is MiMo, using `MIMO_API_KEY`. An explicit `--provider openai` selects `gpt-realtime-2.1-mini` and reads the shared external `OPENAI_ENV_FILE`. Never display credentials or place them in command arguments. Cloning uses MiMo with an authorized reference.
 
 Use `--json doctor` to check setup and `--json doctor --probe` when a live connection check is needed. Credentials present alone do not prove the API works.
 
