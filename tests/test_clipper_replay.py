@@ -47,7 +47,7 @@ class ClipperReplayTests(unittest.TestCase):
         # Two voices/settings and uneven network chunks exercise the transport,
         # without external TTS calls or output to the user's audio device.
         for voice, rate, volume in (("Mia", -3, -18), ("Dylan", 25, 10)):
-            with self.subTest(voice=voice), tempfile.TemporaryDirectory(dir=r"D:\Caches") as root:
+            with self.subTest(voice=voice), tempfile.TemporaryDirectory() as root:
                 audio = Path(root) / "temporary.mp3"
                 pcm = bytes(range(256)) * 37
                 def synth(text, out, **kwargs):
@@ -73,7 +73,7 @@ class ClipperReplayTests(unittest.TestCase):
                 self.assertEqual(replay.command, first.command)
 
     def test_legacy_mp3_replay_never_synthesizes_or_applies_filters_twice(self):
-        with tempfile.TemporaryDirectory(dir=r"D:\Caches") as root:
+        with tempfile.TemporaryDirectory() as root:
             audio = Path(root) / "old.mp3"
             audio.write_bytes(b"ID3 old recording")
             player = self.run_request(dict(audio=str(audio), replay=True, play=True,
@@ -83,7 +83,7 @@ class ClipperReplayTests(unittest.TestCase):
             self.assertNotIn("-af", player.command)
 
     def test_corrupt_sidecar_fails_without_regeneration(self):
-        with tempfile.TemporaryDirectory(dir=r"D:\Caches") as root:
+        with tempfile.TemporaryDirectory() as root:
             audio = Path(root) / "fixture.mp3"
             audio.write_bytes(b"ID3 fixture")
             Path(str(audio) + ".pcm").write_bytes(b"broken sidecar")
@@ -93,7 +93,7 @@ class ClipperReplayTests(unittest.TestCase):
                     lambda *a, **kw: self.fail("corrupt replay must not synthesize"))
 
     def test_existing_apps_without_opt_in_keep_their_transport(self):
-        with tempfile.TemporaryDirectory(dir=r"D:\Caches") as root:
+        with tempfile.TemporaryDirectory() as root:
             audio = Path(root) / "legacy-request.mp3"
             def synth(text, out, **kwargs):
                 kwargs["on_chunk"](b"\x00\x01" * 30)
